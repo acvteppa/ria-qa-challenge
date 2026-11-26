@@ -20,16 +20,6 @@ Selenium (JavaScript) end-to-end tests for the Ria calculator and the registrati
 | **Page Object Model** | A way to organise the code: each page has a file in `pages/` with its selectors and actions. |
 | **Postman** | Runs the API tests (GET and POST). Postman scripts also use Chai through `pm.expect`. |
 
-**Chai example** (from `selenium/calculator.test.js`):
-
-```js
-expect(await calculator.getSelectedCurrency()).to.equal('HTG');   // the selected currency must be HTG
-expect(received50000).to.be.at.least(received25000 * 2 - 0.01);   // the double (or more)
-```
-
-It reads almost like English: *"expect the value to equal HTG"*. If it is not true, Chai shows the expected
-value and the real one, and Mocha marks the test as failing.
-
 ### Requirements
 
 - Node.js 18+ and npm
@@ -187,16 +177,6 @@ ria-qa-challenge/
 | **Chai** | La librería de validaciones (assertions): comprueba que el resultado sea el esperado con `expect`. Si la validación no se cumple, la prueba falla. |
 | **Page Object Model** | Una forma de ordenar el código: cada página tiene un archivo en `pages/` con sus selectores y acciones. |
 | **Postman** | Ejecuta las pruebas de API (GET y POST). Los scripts de Postman también usan Chai a través de `pm.expect`. |
-
-**Ejemplo de Chai** (de `selenium/calculator.test.js`):
-
-```js
-expect(await calculator.getSelectedCurrency()).to.equal('HTG');   // la moneda elegida debe ser HTG
-expect(received50000).to.be.at.least(received25000 * 2 - 0.01);   // el doble (o más)
-```
-
-Se lee casi como una frase en inglés: *"espero que el valor sea igual a HTG"*. Si no se cumple, Chai muestra el
-valor esperado y el real, y Mocha marca la prueba como fallida.
 
 ### Requisitos
 
