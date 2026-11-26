@@ -1,0 +1,119 @@
+{
+  "info": {
+    "name": "Ria QA Challenge - API Tests",
+    "description": "API tests: GET jsonplaceholder.typicode.com/posts/ and POST httpbin.org/post.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET /posts - status, content, no 'zombie'",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts/",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts",
+            ""
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"All 'title' and 'body' fields have content\", function () {",
+              "    const posts = pm.response.json();",
+              "    pm.expect(posts).to.not.be.empty;",
+              "    posts.forEach(function (post) {",
+              "        pm.expect(post.title, \"title of post \" + post.id).to.be.a(\"string\").that.is.not.empty;",
+              "        pm.expect(post.body, \"body of post \" + post.id).to.be.a(\"string\").that.is.not.empty;",
+              "    });",
+              "});",
+              "",
+              "pm.test(\"None of the fields contain the word 'zombie'\", function () {",
+              "    const posts = pm.response.json();",
+              "    posts.forEach(function (post) {",
+              "        // All the fields of the post as one lower-case text, so 'Zombie' is found too.",
+              "        const allFields = JSON.stringify(post).toLowerCase();",
+              "        pm.expect(allFields, \"post \" + post.id).to.not.include(\"zombie\");",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /post - status and topping",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student\": \"Tim Allen\",\n  \"email_address\": \"tim@homeimprovement.com\",\n  \"phone\": \"(408) 8674530\",\n  \"current_grade\": \"B+\",\n  \"topping\": [\n    \"bacon\",\n    \"cheese\",\n    \"mushroom\"\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://httpbin.org/post",
+          "protocol": "https",
+          "host": [
+            "httpbin",
+            "org"
+          ],
+          "path": [
+            "post"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// httpbin returns the body we sent inside the \"json\" field of its response.",
+              "",
+              "pm.test(\"Status code is 200 or 201\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              "",
+              "pm.test(\"topping is bacon, cheese and mushroom\", function () {",
+              "    const topping = pm.response.json().json.topping;",
+              "    pm.expect(topping).to.eql([\"bacon\", \"cheese\", \"mushroom\"]);",
+              "});",
+              "",
+              "pm.test(\"topping does not contain chicken\", function () {",
+              "    const topping = pm.response.json().json.topping;",
+              "    pm.expect(topping).to.not.include(\"chicken\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

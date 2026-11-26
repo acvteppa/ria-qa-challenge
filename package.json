@@ -1,0 +1,16 @@
+{
+  "name": "ria-qa-challenge",
+  "version": "1.0.0",
+  "description": "QA coding challenge: Selenium (JavaScript) E2E tests + Postman API tests",
+  "scripts": {
+    "test": "mocha selenium",
+    "test:calc": "mocha selenium/calculator.test.js",
+    "test:registro": "mocha selenium/registration.test.js"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "chai": "^4.5.0",
+    "mocha": "^10.8.2",
+    "selenium-webdriver": "^4.54.0"
+  }
+}
