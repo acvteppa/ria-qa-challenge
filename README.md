@@ -101,7 +101,11 @@ asks ("give feedback to a developer").
 - "They receive" has a country selector, "You send" does not. The currency of "You send" depends on the version of
   the site you are on (for example `/en-ie/` is in EUR).
 - There is a real, working version for Chile, `https://www.riamoneytransfer.com/en-cl/`, where "You send" is in
-  CLP, with a maximum of 10,000,000 CLP. The tests use this URL (`BASE_URL` in `config/config.js`).
+  CLP, with a maximum of 10,000,000 CLP.
+- **Why the tests use the URL with `/en-cl/`:** I did the challenge from **Ireland**. Opening
+  `https://www.riamoneytransfer.com/` from there shows the Irish version (`/en-ie/`), where "You send" is in EUR,
+  and the calculator has no option to send from Chile. The challenge asks to send 25000 **CLP**, so the tests open
+  the Chilean version directly (`BASE_URL` in `config/config.js`).
 
 **3. (Note, not an error) Names on the page are different from the challenge**
 
@@ -259,7 +263,11 @@ challenge ("give feedback to a developer").
 - "They receive" tiene selector de país, "You send" no. La moneda de "You send" depende de la versión del sitio
   en la que estés (por ejemplo `/en-ie/` está en EUR).
 - Sí existe una versión real y funcional para Chile, `https://www.riamoneytransfer.com/en-cl/`, donde "You send"
-  está en CLP, con un máximo de 10.000.000 CLP. Las pruebas usan esa URL (`BASE_URL` en `config/config.js`).
+  está en CLP, con un máximo de 10.000.000 CLP.
+- **Por qué las pruebas usan la URL con `/en-cl/`:** hice el challenge desde **Irlanda**. Al abrir
+  `https://www.riamoneytransfer.com/` desde ahí aparece la versión de Irlanda (`/en-ie/`), donde "You send" está en
+  EUR, y la calculadora no tiene opción para enviar desde Chile. El enunciado pide enviar 25000 **CLP**, así que las
+  pruebas abren directamente la versión de Chile (`BASE_URL` en `config/config.js`).
 
 **3. (Nota, no es un error) Los nombres en la página son distintos a los del enunciado**
 
